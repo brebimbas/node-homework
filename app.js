@@ -1,4 +1,5 @@
 const express = require("express");
+const cookieParser = require("cookie-parser");
 const prisma = require("./db/prisma");
 
 const app = express();
@@ -9,15 +10,16 @@ const taskRouter = require("./routes/taskRoutes");
 const analyticsRouter = require("./routes/analyticsRoutes");
 
 //Middleware
-const authMiddleware = require("./middleware/auth");
+const jwtMiddleware = require("./middleware/jwtMiddleware");
 const notFound = require("./middleware/not-found");
 const errorHandler = require("./middleware/error-handler");
 
 //Mounting
+app.use(cookieParser());
 app.use(express.json());
 
 app.use("/api/users", userRouter);
-app.use("/api/tasks", authMiddleware, taskRouter);
+app.use("/api/tasks", jwtMiddleware, taskRouter);
 app.use("/api/analytics", analyticsRouter);
 app.get("/health", async (req, res) => {
     try {
