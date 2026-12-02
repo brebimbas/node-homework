@@ -1,8 +1,12 @@
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const prisma = require("./db/prisma");
+const helmet = require("helmet");
+const {xss} = require("express-xss-sanitizer");
+const rateLimiter = require("express-rate-limit");
 
 const app = express();
+app.set("trust proxy", 1);
 
 //Routes
 const userRouter = require("./routes/userRoutes");
@@ -13,11 +17,17 @@ const analyticsRouter = require("./routes/analyticsRoutes");
 const jwtMiddleware = require("./middleware/jwtMiddleware");
 const notFound = require("./middleware/not-found");
 const errorHandler = require("./middleware/error-handler");
+const {sanitize} = require("express-xss-sanitizer");
 
 //Mounting
+app.use(rateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+}));
+app.use(helmet());
 app.use(cookieParser());
 app.use(express.json());
-
+app.use(xss());
 app.use("/api/users", userRouter);
 app.use("/api/tasks", jwtMiddleware, taskRouter);
 app.use("/api/analytics", analyticsRouter);
