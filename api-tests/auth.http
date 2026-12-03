@@ -9,6 +9,9 @@ Content-Type: application/json
   "email": "{{email}}",
   "password": "{{password}}"
 }
+> {%
+    client.global.set("csrfToken", response.body.csrfToken);
+%}
 
 ### Login with that user
 POST {{baseUrl}}/api/users/logon
@@ -18,9 +21,13 @@ Content-Type: application/json
   "email": "{{email}}",
   "password": "{{password}}"
 }
+> {%
+    client.global.set("csrfToken", response.body.csrfToken);
+%}
 
 ### Logout that user
 POST {{baseUrl}}/api/users/logoff
+X-Csrf-Token: {{csrfToken}}
 
 ### Get the users Incompleted Tasks
 GET {{baseUrl}}/api/users/{{userId}}

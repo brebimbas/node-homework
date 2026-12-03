@@ -3,6 +3,7 @@
 ### Create a task
 POST {{baseUrl}}/api/tasks
 Content-Type: application/json
+X-Csrf-Token: {{csrfToken}}
 
 {
   "title": "HTTP Client test task",
@@ -12,6 +13,7 @@ Content-Type: application/json
 ###Create bluk tasks
 POST {{baseUrl}}/api/tasks/bulk
 Content-Type: application/json
+X-Csrf-Token: {{csrfToken}}
 
 {
   "tasks": [
