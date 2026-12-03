@@ -10,4 +10,3 @@ router.post("/logoff", jwtMiddleware, userController.logoff);
 router.get("/:id", jwtMiddleware, userController.show);
 
 module.exports = router;
-ß;
