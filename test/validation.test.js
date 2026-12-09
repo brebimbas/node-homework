@@ -8,7 +8,7 @@ const validUser = {
 };
 
 describe("user object validation tests", () => {
-    it("doesn't permit a trivial password", () => {
+    it("1. doesn't permit a trivial password", () => {
         const {error} = userSchema.validate({
             ...validUser,
             password: "password",
@@ -19,9 +19,20 @@ describe("user object validation tests", () => {
         ).toBeDefined();
     });
 
-    it("requires an email", () => {
+    it("2. The user schema requires that an email be specified", () => {
         const {email, ...userWithoutEmail} = validUser;
         const {error} = userSchema.validate(userWithoutEmail);
+
+        expect(
+            error?.details.find((detail) => detail.context.key === "email"),
+        ).toBeDefined();
+    });
+
+    it("3. The user schema does not accept an invalid email.", () => {
+        const {error} = userSchema.validate({
+            ...validUser,
+            email: "not-an-email",
+        });
 
         expect(
             error?.details.find((detail) => detail.context.key === "email"),
