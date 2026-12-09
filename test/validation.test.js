@@ -7,6 +7,10 @@ const validUser = {
     password: "SecurePass123!",
 };
 
+const validTask = {
+    title: "Finish the report",
+};
+
 describe("user object validation tests", () => {
     it("1. doesn't permit a trivial password", () => {
         const {error} = userSchema.validate({
@@ -71,6 +75,60 @@ describe("user object validation tests", () => {
         const {error} = userSchema.validate(validUser);
 
         expect(error).toBeFalsy();
+    });
+});
+
+describe("task object validation tests", () => {
+    it("8. The task schema requires a title.", () => {
+        const {title, ...taskWithoutTitle} = validTask;
+        const {error} = taskSchema.validate(taskWithoutTitle);
+
+        expect(
+            error?.details.find((detail) => detail.context.key === "title"),
+        ).toBeDefined();
+    });
+
+    it("9. If an isCompleted value is specified, it must be valid.", () => {
+        const {error} = taskSchema.validate({
+            ...validTask,
+            isCompleted: "yes",
+        });
+
+        expect(
+            error?.details.find((detail) => detail.context.key === "isCompleted"),
+        ).toBeDefined();
+    });
+
+    it("10. If isCompleted is omitted and the rest of the object is valid, validation defaults it to false.", () => {
+        const {error, value} = taskSchema.validate(validTask);
+
+        expect(error).toBeFalsy();
+        expect(value.isCompleted).toBe(false);
+    });
+
+    it("11. If isCompleted is true in the provided object, it remains true after validation.", () => {
+        const {error, value} = taskSchema.validate({
+            ...validTask,
+            isCompleted: true,
+        });
+
+        expect(error).toBeFalsy();
+        expect(value.isCompleted).toBe(true);
+    });
+});
+
+describe("patch task object validation tests", () => {
+    it("12. The patchTaskSchema does not require a title.", () => {
+        const {error} = patchTaskSchema.validate({isCompleted: true});
+
+        expect(error).toBeFalsy();
+    });
+
+    it("13. If no value is provided for isCompleted, it remains undefined in the returned value.", () => {
+        const {error, value} = patchTaskSchema.validate({priority: "high"});
+
+        expect(error).toBeFalsy();
+        expect(value.isCompleted).toBeUndefined();
     });
 });
 
