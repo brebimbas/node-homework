@@ -61,14 +61,23 @@ describe("user object validation tests", () => {
         ).toBeDefined();
     });
 
-    it("6. The name must be valid (3 to 30 characters).", () => {
-        for (const name of ["Al", "A".repeat(31)]) {
-            const {error} = userSchema.validate({...validUser, name});
+    it("6a. The name must be at least 3 characters.", () => {
+        const {error} = userSchema.validate({...validUser, name: "Al"});
 
-            expect(
-                error?.details.find((detail) => detail.context.key === "name"),
-            ).toBeDefined();
-        }
+        expect(
+            error?.details.find((detail) => detail.context.key === "name"),
+        ).toBeDefined();
+    });
+
+    it("6b. The name must be at most 30 characters.", () => {
+        const {error} = userSchema.validate({
+            ...validUser,
+            name: "A".repeat(31),
+        });
+
+        expect(
+            error?.details.find((detail) => detail.context.key === "name"),
+        ).toBeDefined();
     });
 
     it("7. If validation is performed on a valid user object, error comes back falsy.", () => {
