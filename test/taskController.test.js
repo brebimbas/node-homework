@@ -123,6 +123,9 @@ describe("task controller", () => {
 
     it("19. omits userId from the returned object", () => {
         expect(saveData).not.toHaveProperty("userId");
+    });
+
+    it("saves the created task id for later tests", () => {
         saveTaskId = saveData.id;
         expect(saveTaskId).toBeDefined();
     });
