@@ -114,6 +114,8 @@ describe("task controller", () => {
 
     it("17. returns the expected title", () => {
         saveData = saveRes._getJSONData();
+        saveTaskId = saveData.id;
+
         expect(saveData.title).toBe("first task");
     });
 
@@ -124,12 +126,7 @@ describe("task controller", () => {
     it("19. omits userId from the returned object", () => {
         expect(saveData).not.toHaveProperty("userId");
     });
-
-    it("saves the created task id for later tests", () => {
-        saveTaskId = saveData.id;
-        expect(saveTaskId).toBeDefined();
-    });
-
+    
     describe("test getting created tasks", () => {
         it("20. can't get a list of tasks without a user id", async () => {
             expect.assertions(1);
