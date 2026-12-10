@@ -113,7 +113,7 @@ describe("task object validation tests", () => {
 
     it("11. If isCompleted is true in the provided object, it remains true after validation.",
         () => {
-            const { error, value } = taskSchema.validate({
+            const {error, value} = taskSchema.validate({
                 ...validTask,
                 isCompleted: true,
             });
@@ -127,6 +127,7 @@ describe("task object validation tests", () => {
             });
         }
     );
+});
 
 describe("patch task object validation tests", () => {
     it("12. The patchTaskSchema does not require a title.", () => {
