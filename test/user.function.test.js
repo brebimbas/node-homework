@@ -26,9 +26,10 @@ afterAll(async () => {
     await prisma.$disconnect();
 });
 
-describe("register a user ", () => {
-    let saveRes = null;
+let saveRes = null;
+let registrationCsrfToken = null;
 
+describe("register a user ", () => {
     it("46. it creates the user entry", async () => {
         const newUser = {
             name: "John Deere",
@@ -36,7 +37,11 @@ describe("register a user ", () => {
             password: "Pa$$word20",
         };
 
-        saveRes = await agent.post("/api/users/register").send(newUser);
+        saveRes = await agent
+            .post("/api/users/register")
+            .send(newUser);
+
+        registrationCsrfToken = saveRes.body.csrfToken;
 
         expect(saveRes.status).toBe(201);
     });
@@ -47,7 +52,7 @@ describe("register a user ", () => {
 });
 
 it("48. registration returns a csrfToken", () => {
-    expect(saveRes.body.csrfToken).toBeDefined();
+    expect(registrationCsrfToken).toBeDefined();
 });
 
 it("49. can log on as the registered user", async () => {
@@ -68,13 +73,9 @@ it("50. logged-in user can access tasks", async () => {
 });
 
 it("51. can log out", async () => {
-    // Use the CSRF token returned by the login response if available;
-    // otherwise use the token returned by registration.
-    const csrfToken = saveRes.body.csrfToken;
-
     const res = await agent
         .post("/api/users/logoff")
-        .set("X-CSRF-Token", csrfToken);
+        .set("X-CSRF-Token", registrationCsrfToken);
 
     expect(res.status).toBe(200);
 });
