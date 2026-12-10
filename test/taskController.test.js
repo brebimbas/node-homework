@@ -56,6 +56,10 @@ beforeAll(async () => {
     });
 });
 
+afterAll(async () => {
+    await prisma.$disconnect();
+});
+
 it("14. cant create a task without a user id", async () => {
     const req = httpMocks.createRequest({
         method: "POST",
