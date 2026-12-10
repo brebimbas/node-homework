@@ -52,7 +52,7 @@ it("48. registration returns a csrfToken", () => {
 
 it("49. can log on as the registered user", async () => {
     saveRes = await agent
-        .post("/api/users/login")
+        .post("/api/users/logon")
         .send({
             email: "jdeere@example.com",
             password: "Pa$$word20",
@@ -73,7 +73,7 @@ it("51. can log out", async () => {
     const csrfToken = saveRes.body.csrfToken;
 
     const res = await agent
-        .post("/api/users/logout")
+        .post("/api/users/logoff")
         .set("X-CSRF-Token", csrfToken);
 
     expect(res.status).toBe(200);

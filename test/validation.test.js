@@ -102,8 +102,13 @@ describe("task object validation tests", () => {
     it("10. If isCompleted is omitted and the rest of the object is valid, validation defaults it to false.", () => {
         const {error, value} = taskSchema.validate(validTask);
 
-        expect(error).toBeFalsy();
-        expect(value.isCompleted).toBe(false);
+        expect({
+            errorIsFalsy: !error,
+            isCompleted: value.isCompleted,
+        }).toEqual({
+            errorIsFalsy: true,
+            isCompleted: false,
+        });
     });
 
     it("11. If isCompleted is true in the provided object, it remains true after validation.", () => {
