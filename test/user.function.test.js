@@ -8,10 +8,24 @@ let agent;
 const {app, server} = require("../app");
 
 beforeAll(async () => {
-    // Clear the test database.
     await prisma.task.deleteMany();
     await prisma.user.deleteMany();
-    agent = request.agent(app);
+
+    user1 = await prisma.user.create({
+        data: {
+            name: "User One",
+            email: "user1@example.com",
+            hashedPassword: "test-hash-one",
+        },
+    });
+
+    user2 = await prisma.user.create({
+        data: {
+            name: "User Two",
+            email: "user2@example.com",
+            hashedPassword: "test-hash-two",
+        },
+    });
 });
 
 afterAll(async () => {
