@@ -61,11 +61,14 @@ afterAll(async () => {
 });
 
 it("14. cant create a task without a user id", async () => {
+    expect.assertions(1);
+
     const req = httpMocks.createRequest({
         method: "POST",
         body: {title: "first task"},
     });
     saveRes = httpMocks.createResponse({eventEmitter: EventEmitter});
+
     try {
         await waitForRouteHandlerCompletion(create, req, saveRes);
     } catch (e) {
@@ -126,7 +129,7 @@ describe("task controller", () => {
     it("19. omits userId from the returned object", () => {
         expect(saveData).not.toHaveProperty("userId");
     });
-    
+
     describe("test getting created tasks", () => {
         it("20. can't get a list of tasks without a user id", async () => {
             expect.assertions(1);
