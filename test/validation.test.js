@@ -111,16 +111,22 @@ describe("task object validation tests", () => {
         });
     });
 
-    it("11. If isCompleted is true in the provided object, it remains true after validation.", () => {
-        const {error, value} = taskSchema.validate({
-            ...validTask,
-            isCompleted: true,
-        });
+    it("11. If isCompleted is true in the provided object, it remains true after validation.",
+        () => {
+            const { error, value } = taskSchema.validate({
+                ...validTask,
+                isCompleted: true,
+            });
 
-        expect(error).toBeFalsy();
-        expect(value.isCompleted).toBe(true);
-    });
-});
+            expect({
+                errorIsFalsy: !error,
+                isCompleted: value.isCompleted,
+            }).toEqual({
+                errorIsFalsy: true,
+                isCompleted: true,
+            });
+        }
+    );
 
 describe("patch task object validation tests", () => {
     it("12. The patchTaskSchema does not require a title.", () => {
