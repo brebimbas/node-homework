@@ -11,21 +11,7 @@ beforeAll(async () => {
     await prisma.task.deleteMany();
     await prisma.user.deleteMany();
 
-    user1 = await prisma.user.create({
-        data: {
-            name: "User One",
-            email: "user1@example.com",
-            hashedPassword: "test-hash-one",
-        },
-    });
-
-    user2 = await prisma.user.create({
-        data: {
-            name: "User Two",
-            email: "user2@example.com",
-            hashedPassword: "test-hash-two",
-        },
-    });
+    agent = request.agent(app);
 });
 
 afterAll(async () => {
