@@ -127,6 +127,10 @@ const index = async (req, res) => {
         orderBy: orderBy
     });
 
+    if (tasks.length === 0) {
+        return res.status(404).json({error: "No tasks found"});
+    }
+
     const totalTasks = await prisma.task.count({
         where: whereClause
     });
