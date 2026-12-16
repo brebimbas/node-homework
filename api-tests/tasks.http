@@ -6,7 +6,7 @@ Content-Type: application/json
 X-Csrf-Token: {{csrfToken}}
 
 {
-  "title": "HTTP Client test task",
+  "title": "HTTP Client test task 3",
   "isCompleted": false
 }
 
