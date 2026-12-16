@@ -2,7 +2,7 @@ const express = require("express");
 const passport = require("passport");
 const userController = require("../controllers/userController");
 const jwtMiddleware = require("../middleware/jwtMiddleware");
-const {setJwtCookie} = require;
+const {setJwtCookie} = require("../utils/auth.js");
 
 const router = express.Router();
 
