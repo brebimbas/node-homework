@@ -23,6 +23,18 @@ const notFound = require("./middleware/not-found");
 const errorHandler = require("./middleware/error-handler");
 const {sanitize} = require("express-xss-sanitizer");
 
+
+require("dotenv").config(); // if you use dotenv locally
+
+const requiredEnv = [
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "GOOGLE_CALLBACK_URL",
+];
+
+for (const name of requiredEnv) {
+    console.log(`${name}: ${process.env[name] ? "set" : "MISSING"}`);
+}
 //Mounting
 app.use(rateLimiter({
     windowMs: 15 * 60 * 1000,
