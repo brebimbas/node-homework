@@ -3,26 +3,8 @@ const crypto = require('crypto');
 const util = require("util");
 const scrypt = util.promisify(crypto.scrypt);
 const prisma = require("../db/prisma");
-const {randomUUID} = require("crypto");
-const jwt = require("jsonwebtoken");
 const {StatusCodes} = require("http-status-codes");
-
-const cookieFlags = (req) => {
-    return {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production", // Only when HTTPS is available
-        sameSite: "Strict"
-    };
-};
-
-const setJwtCookie = (req, res, user) => {
-    //Sign JWT
-    const payload = {id: user.id, csrfToken: randomUUID()};
-    const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: "1h"});
-    res.cookie("jwt", token, {...cookieFlags(req), maxAge: 3600000});
-    return payload.csrfToken;
-};
-
+const {setJwtCookie, cookieFlags} = require("../utils/auth.js");
 
 async function hashPassword(password) {
     const salt = crypto.randomBytes(16).toString("hex");
