@@ -1,4 +1,8 @@
 const express = require("express");
+const passport = require("passport");
+
+require("./config/passport");
+
 const cookieParser = require("cookie-parser");
 const prisma = require("./db/prisma");
 const helmet = require("helmet");
